@@ -23,6 +23,7 @@ const articleImageAlt: Record<string, string> = {
   "/blog/iptv-com-som-sem-imagem/": "Televisão com ecrã preto e áudio ativo para diagnosticar IPTV sem imagem",
   "/blog/iptv-sem-som/": "Smart TV com imagem ativa e som desativado para resolver áudio no IPTV",
   "/blog/latencia-iptv-vs-buffering/": "Comparação visual entre latência e buffering numa transmissão IPTV",
+  "/blog/comparar-precos-iptv-custo-por-ecra/": "Comparar preços IPTV: calculadora com custo por mês e por ecrã ao lado de uma Smart TV",
   "/blog/router-para-iptv/": "Router Wi-Fi 6 ligado a uma Smart TV para melhorar o IPTV",
   "/blog/como-limpar-cache-app-iptv/": "Limpeza segura da cache de uma aplicação IPTV na Smart TV",
   "/blog/mesh-wifi-para-iptv/": "Rede Mesh Wi-Fi a distribuir IPTV por vários ecrãs da casa",

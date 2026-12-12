@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { getChildRoutes, getRoute, type RouteDefinition } from "@/config/routes";
@@ -49,7 +50,33 @@ function sectionId(heading: string, index: number) {
   return value || `secao-${index + 1}`;
 }
 
+const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+function stripInlineLinks(value: string) {
+  return value.replace(INLINE_LINK, "$1");
+}
+
+/** Texto com ligações em formato [texto](url): internas via Link, externas como <a>. */
+function InlineText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(INLINE_LINK)) {
+    const [whole, label, href] = match;
+    const start = match.index ?? 0;
+    if (start > last) parts.push(text.slice(last, start));
+    parts.push(
+      href.startsWith("/")
+        ? <Link key={start} href={href}>{label}</Link>
+        : <a key={start} href={href}>{label}</a>,
+    );
+    last = start + whole.length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
 function summarySentence(value: string) {
+  value = stripInlineLinks(value);
   const sentence = value.match(/^.*?[.!?](?:\s|$)/)?.[0]?.trim() ?? value;
   return sentence.length > 180 ? `${sentence.slice(0, 177).trim()}…` : sentence;
 }
@@ -61,7 +88,7 @@ export function PageTemplate({ route }: { route: RouteDefinition }) {
   const parent = route.parent && route.parent !== "/" ? getRoute(route.parent) : undefined;
   const primary = primaryDestination(route);
   const isArticle = route.type === "blog" && route.slug !== "/blog/";
-  const articleWords = [content.intro, ...content.sections.flatMap((section) => [section.heading, ...section.paragraphs])].join(" ").trim().split(/\s+/).filter(Boolean).length;
+  const articleWords = [content.intro, ...content.sections.flatMap((section) => [section.heading, ...section.paragraphs.map(stripInlineLinks)])].join(" ").trim().split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(4, Math.ceil(articleWords / 210));
   const deviceBrand = route.type === "device" && route.slug !== "/dispositivos/" ? deviceBrandForSlug(route.slug) : null;
   const externalResources = isArticle ? getExternalResources(route.slug) : [];
@@ -140,7 +167,16 @@ export function PageTemplate({ route }: { route: RouteDefinition }) {
             <section className="prose-section" id={sectionId(section.heading, index)} key={`${section.heading}-${index}`}>
               <p className="section-index">0{index + 1}</p>
               <h2>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.paragraphs.map((paragraph) => <p key={paragraph}><InlineText text={paragraph} /></p>)}
+              {section.table ? (
+                <div className="article-table-wrap">
+                  <table className="article-table">
+                    <caption>{section.table.caption}</caption>
+                    <thead><tr>{section.table.head.map((cell) => <th scope="col" key={cell}>{cell}</th>)}</tr></thead>
+                    <tbody>{section.table.rows.map((row) => <tr key={row.join("|")}>{row.map((cell, i) => i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>)}</tr>)}</tbody>
+                  </table>
+                </div>
+              ) : null}
               {section.links?.length ? (
                 <div className="link-grid">
                   {section.links.map((link) => <Link className="pill-link" key={link.href} href={link.href}>{link.label} <span aria-hidden="true">→</span></Link>)}

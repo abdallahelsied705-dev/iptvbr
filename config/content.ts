@@ -10,6 +10,7 @@ export type ContentSection = {
   heading: string;
   paragraphs: string[];
   links?: { label: string; href: string }[];
+  table?: { caption: string; head: string[]; rows: string[][] };
 };
 
 export type FAQEntry = { question: string; answer: string };

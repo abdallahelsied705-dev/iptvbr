@@ -2508,3 +2508,12 @@ main {
 @supports not (content-visibility:auto) {
   .reference-home .ref-section { contain:none; }
 }
+
+/* Tabelas e ligações dentro do texto dos artigos */
+.article-page .prose-section p a { color: var(--accent, #1d6fe0); text-decoration: underline; text-underline-offset: 3px; }
+.article-table-wrap { overflow-x: auto; margin: 1.4rem 0 1.6rem; max-width: 100%; }
+.article-table { width: 100%; border-collapse: collapse; font-size: .98rem; min-width: 460px; }
+.article-table caption { text-align: left; font-weight: 700; padding-bottom: .6rem; color: #1b2a3d; }
+.article-table th, .article-table td { padding: .65rem .8rem; border-bottom: 1px solid rgba(27,42,61,.12); text-align: left; }
+.article-table thead th { background: rgba(29,111,224,.08); font-weight: 700; color: #1b2a3d; }
+.article-table tbody th { font-weight: 600; color: #1b2a3d; }
