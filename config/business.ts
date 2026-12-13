@@ -17,7 +17,7 @@ export type PricingPlan = {
 export const businessTruth = {
   domain: "https://www.iptvbr.pt",
   locale: "pt-PT",
-  whatsapp: "212710141872",
+  whatsapp: "212707711512",
   paymentFlow: "whatsapp-payment-link" as const,
 
   pricing: {
