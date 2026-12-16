@@ -1,6 +1,9 @@
 import type { RouteDefinition } from "@/config/routes";
 
 const articleImageAlt: Record<string, string> = {
+  "/blog/tizen-webos-google-tv-iptv/": "Três televisões lado a lado com os menus Tizen, webOS e Google TV, a comparar apps IPTV",
+  "/blog/mitos-android-tv-box-iptv/": "Android TV Box ao lado de uma televisão com um aviso de mito e verdade sobre IPTV",
+  "/blog/trocar-box-operadora-por-iptv/": "Calendário de quatro semanas ao lado de uma box de operadora e de um stick de streaming",
   "/blog/como-escolher-uma-app-iptv/": "Comparação segura de aplicações IPTV em diferentes dispositivos",
   "/blog/iptv-no-smart-tv/": "Smart TV numa sala moderna preparada para configurar IPTV",
   "/blog/iptv-no-firestick/": "Dispositivo de streaming preparado para instalar uma aplicação IPTV",
