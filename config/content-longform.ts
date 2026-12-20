@@ -230,7 +230,7 @@ export const longformContent: Record<string, LongformContent> = {
       { question: "O que é IPTV?", answer: "É uma tecnologia que permite distribuir vídeo através de redes IP. A tecnologia, por si só, não confirma os direitos de distribuição de um conteúdo específico." },
       { question: "Que dispositivo devo escolher?", answer: "Começa pelo dispositivo que já tens. Depois confirma a aplicação e o método de configuração que são realmente suportados." },
       { question: "Como funciona o pagamento?", answer: "Envias o pedido pelo WhatsApp com o plano escolhido, confirmamos os detalhes e recebes o link de pagamento." },
-      { question: "Quanto custa o IPTV da IPTVBR?", answer: "Os planos começam em €12,99 por 1 mês e o plano de 12 meses custa €49,99 para 1 dispositivo. Podes ver todos os preços na página de preços." }
+      { question: "Quanto custa o IPTV da IPTVBR?", answer: "Os planos começam em €15 por 1 mês e o plano de 12 meses custa €62 para 1 dispositivo. Podes ver todos os preços na página de preços." }
     ]
   },
 
@@ -324,7 +324,7 @@ export const longformContent: Record<string, LongformContent> = {
       {
         heading: "Qual é o plano com melhor valor?",
         paragraphs: [
-          "Quanto maior a duração, menor o custo por mês. O plano de 1 mês custa €12,99, enquanto o plano de 12 meses custa €49,99, o que dá cerca de €4,17 por mês para 1 dispositivo.",
+          "Quanto maior a duração, menor o custo por mês. O plano de 1 mês custa €15, enquanto o plano de 12 meses custa €62, o que dá cerca de €5,17 por mês para 1 dispositivo.",
           "Se ainda não tens a certeza, começa pelo teste grátis de 24 horas e escolhe o plano depois de experimentares o serviço no teu dispositivo."
         ]
       },
@@ -339,7 +339,7 @@ export const longformContent: Record<string, LongformContent> = {
     ],
     faq: [
       { question: "Estes preços são finais?", answer: "Sim. Os preços são finais, em euros, e dependem da duração e do número de dispositivos escolhidos." },
-      { question: "Posso usar em mais de um dispositivo?", answer: "Sim. Escolhe 1, 2, 3 ou 4 dispositivos na tabela de preços e o valor de cada plano é atualizado automaticamente." },
+      { question: "Posso usar em mais de um dispositivo?", answer: "Sim. Escolhe 1, 2 ou 3 dispositivos na tabela de preços e o valor de cada plano é atualizado automaticamente." },
       { question: "Existem descontos reais?", answer: "Não apresentamos um desconto a menos que exista uma oferta comercial real e confirmada." }
     ]
   },

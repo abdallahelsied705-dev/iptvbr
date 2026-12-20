@@ -40,8 +40,8 @@ export const productionContent: Record<string, ProductionContent> = {
     depth: "core",
     entities: ["preços IPTV", "plano", "duração", "dispositivos"],
     takeaways: [
-      "Planos de 1, 3, 6 e 12 meses, a partir de €12,99.",
-      "O plano de 12 meses custa €49,99 para 1 dispositivo, cerca de €4,17 por mês.",
+      "Planos de 1, 3, 6 e 12 meses, a partir de €15.",
+      "O plano de 12 meses custa €62 para 1 dispositivo, cerca de €5,17 por mês.",
       "Teste grátis de 24 horas disponível pelo WhatsApp."
     ],
     steps: ["Escolher a duração", "Escolher os dispositivos", "Enviar pedido no WhatsApp", "Receber o link de pagamento"]

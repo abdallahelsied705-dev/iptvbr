@@ -104,7 +104,7 @@ function moneyContent(route: RouteDefinition): ContentSection[] {
     {
       heading: "Preços claros e teste grátis",
       paragraphs: [
-        "Os planos IPTVBR começam em €12,99 por mês e o plano de 12 meses custa €49,99 para 1 dispositivo.",
+        "Os planos IPTVBR começam em €15 por 1 mês e o plano de 12 meses custa €62 para 1 dispositivo.",
         "Antes de pagar podes pedir um teste grátis de 24 horas pelo WhatsApp e confirmar tudo no teu dispositivo.",
       ],
     },
@@ -310,7 +310,7 @@ function getFAQ(route: RouteDefinition): FAQEntry[] {
       ];
     case "money":
       return [
-        { question: "Quanto custa a subscrição?", answer: "Os planos começam em €12,99 por 1 mês. O plano de 12 meses custa €49,99 para 1 dispositivo, cerca de €4,17 por mês." },
+        { question: "Quanto custa a subscrição?", answer: "Os planos começam em €15 por 1 mês. O plano de 12 meses custa €62 para 1 dispositivo, cerca de €5,17 por mês." },
         { question: "Como funciona o contacto antes do pagamento?", answer: "O fluxo atual direciona o utilizador para o WhatsApp, onde as condições comerciais podem ser confirmadas antes de qualquer pagamento." },
       ];
     default:

@@ -11,12 +11,11 @@ const plans = [
 ];
 // Preço total em EUR por número de dispositivos, na ordem de `plans` (1, 3, 6, 12 meses).
 const prices: Record<number, number[]> = {
-  1: [12.99, 22.99, 34.99, 49.99],
-  2: [19.99, 36.99, 54.99, 74.99],
-  3: [26.99, 47.99, 69.99, 94.99],
-  4: [32.99, 57.99, 84.99, 114.99],
+  1: [15, 32, 42, 62],
+  2: [25, 47, 67, 94],
+  3: [35, 80, 90, 150],
 };
-const deviceLabels: Record<number, string> = { 1: "1 dispositivo", 2: "2 dispositivos", 3: "3 dispositivos", 4: "4 dispositivos" };
+const deviceLabels: Record<number, string> = { 1: "1 dispositivo", 2: "2 dispositivos", 3: "3 dispositivos" };
 const planFeatures = [
   "Qualidade de streaming 4K Ultra HD",
   "Mais de 45.000 canais em direto no mundo",
@@ -36,7 +35,7 @@ export function PricingMatrix() {
   return (
     <div className="pricing-matrix" id="planos">
       <div className="device-selector" role="tablist" aria-label="Número de dispositivos">
-        {[1,2,3,4].map((count) => <button key={count} className={devices === count ? "is-active" : ""} role="tab" aria-selected={devices === count} onClick={() => setDevices(count)}><span className="selector-icon">{count}</span>{deviceLabels[count]}</button>)}
+        {[1,2,3].map((count) => <button key={count} className={devices === count ? "is-active" : ""} role="tab" aria-selected={devices === count} onClick={() => setDevices(count)}><span className="selector-icon">{count}</span>{deviceLabels[count]}</button>)}
       </div>
       <div className="premium-pricing-grid">
         {adjusted.map((plan, index) => <article className={`premium-price-card ${index === 2 ? "is-featured" : ""}`} key={plan.id}>

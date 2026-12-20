@@ -235,7 +235,7 @@ export default function HomePage() {
               <div><span className="ref-mini-icon"><BadgeCheck /></span><strong>Planos flexíveis</strong><span>Escolhe a duração ideal</span></div>
             </div>
             <div className="ref-sports-price">
-              <div><span>PLANOS A PARTIR DE</span><strong><small>€</small>12,99</strong><em>Preço total · 1 dispositivo</em></div>
+              <div><span>PLANOS A PARTIR DE</span><strong><small>€</small>15</strong><em>Preço total · 1 dispositivo</em></div>
               <div className="ref-sports-actions"><Link href="#planos" className="ref-button">Ver todos os planos <ArrowRight size={16} /></Link><Link href="/dispositivos/">Ver dispositivos</Link></div>
             </div>
           </div>
